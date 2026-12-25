@@ -20,7 +20,7 @@
 | Same, smaller or faster | **Cohere Transcribe 2.0 Nano** (Apache-2.0, 0.46B) | Open ASR 5.77; Voice Arena US 1.70; ISSEN P50 197 ms against 362 ms for 2.0 | 1.30 and 0.28 points | – | Same |
 | Final transcript in other languages, or with prompt biasing | **Qwen3-ASR 1.7B** (Apache-2.0) | Coval 2.0% at 41 ms and 2.4% at 37 ms; Open ASR 6.15 | 0.8 points on Coval; 1.68 on Open ASR | Nemotron 3.5 Transcribe 30B (OpenMDW-1.1): context biasing, vendor figures | Same |
 | Live partial transcripts | **Voxtral Mini 4B Realtime** (Apache-2.0) | MISTT 7.56 at 401 ms; Real-STT streaming 43.1 | 4.30 and 14.9 points | **English: Nemotron Speech Streaming 0.6B** (NVIDIA Open Model License): Pipecat 1.95% at 221 ms; Real-STT 38.7. **Multilingual: Nemotron 3.5 ASR Streaming** (OpenMDW-1.1): Pipecat 4.58% at 236 ms | Voxtral: a new service for vLLM's realtime socket, or WhisperLiveKit through `DeepgramSTTService(base_url=...)`. Nemotron: port of a NeMo WebSocket service |
-| Hindi and Hinglish, final transcript per turn | **Maya Transcribe** (Apache-2.0, 0.78B) | Voice of India Hindi OI-WER 5.85%, 3rd of 11 open models, 10th of 32 overall | Not recorded here; see `11_indic_asr.md` | Indic-Transcribe Core or Flex; see `11_indic_asr.md` | Fine-tune of Qwen3-ASR-0.6B, so the Qwen route should apply; untested |
+| Hindi and Hinglish, final transcript per turn | **Maya Transcribe** (Apache-2.0, 0.78B) | Voice of India Hindi OI-WER 5.85% ([slice data](https://voiceofindia.ai/data/wer_by_slice.csv); not comparable with the visible board's figures); 3rd of 11 open models and 10th of 32 on 3 November | 2.2 points on the same scoring (Sarvam Saaras v3, 3.69%) | Indic-Transcribe Core or Flex; see `11_indic_asr.md` | Fine-tune of Qwen3-ASR-0.6B, so the Qwen route should apply; untested |
 | CPU only, streaming | **Moonshine Streaming medium** (MIT, English) | Picovoice 10.6% | 5.3 points behind Amazon Transcribe Streaming | **Nemotron 3.5 ASR Streaming, int8**: Picovoice 7.8%; 0.37 s to final on a laptop | Moonshine: `MoonshineSTTService` (per segment). Nemotron through sherpa-onnx: a new service |
 | Lowest memory | **TinyASR** (GPL-3.0, copyleft) | Open ASR 15.07, last of 91; about 46 MB loaded | 10.6 points | – | A new service |
 
@@ -273,7 +273,7 @@ Cohere's own FLEURS table puts its rivals on one protocol. It is **vendor-run**,
 |---|---|---|---|---|
 | Indic-Transcribe Core | custom (C) | – | **2.38** (1st of 42) | Indian languages; gated |
 | TheWhisper large-v3-turbo | CC-BY-4.0 (S) | 8.96 | 5.59 (17th) | Best general-purpose strictly open row on both boards |
-| SraVaani (version not stated) and SraVaani 1.5 | MIT (S), gated | 11.38 (version 1.0) | 5.74 (19th) and 6.15 (21st) | Indian languages |
+| SraVaani 1.0 and SraVaani 1.5 | MIT (S), gated | 11.38 (version 1.0) | 5.74 (19th) and 6.15 (21st) | Indian languages |
 | Nemotron 3.5 Transcribe | OpenMDW-1.1 (C) | 9.6 | 5.97 (20th) | Offline, 30B |
 | Qwen3-ASR 1.7B | Apache-2.0 (S) | 12.74 | 8.84 (29th) | – |
 | Nemotron 3.5 ASR Streaming | OpenMDW-1.1 (C) | 14.18 | – | Streaming model |
@@ -284,7 +284,7 @@ Cohere's own FLEURS table puts its rivals on one protocol. It is **vendor-run**,
 
 Sources: [Open ASR](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard), [Voice Arena](https://voicearena.com/stt-leaderboard).
 
-**Maya Transcribe** (Apache-2.0, 782M parameters, fine-tuned from Qwen3-ASR-0.6B) handles Hindi and Hinglish only, in clips up to 30 s. It is on neither board above. Its independent result is a different test: **5.85% OI-WER on Voice of India Hindi, 3rd of 11 open models and 10th of 32 overall**, as reported on its card and checked there on 3 November 2026. Its other figures are maker-run on 12,923 clips, **half of each set also having been used to choose the checkpoint**, so they flatter Maya ([Maya card](https://huggingface.co/maya-research/maya-transcribe)):
+**Maya Transcribe** (Apache-2.0, 782M parameters, fine-tuned from Qwen3-ASR-0.6B) handles Hindi and Hinglish only, in clips up to 30 s. It is on neither board above. Its independent result is a different test: **5.85% OI-WER on Voice of India Hindi, 3rd of 11 open models and 10th of 32 overall**, as reported on its card on 3 November 2026 and present in the board's [slice data](https://voiceofindia.ai/data/wer_by_slice.csv). The visible board uses a different scoring version, in which SraVaani 1.0 also reads 5.85%; on the scoring Maya's figure comes from, SraVaani 1.0 is at 7.36%. Its other figures are maker-run on 12,923 clips, **half of each set also having been used to choose the checkpoint**, so they flatter Maya ([Maya card](https://huggingface.co/maya-research/maya-transcribe)):
 
 | Maker-run WER | Maya Transcribe (S) | Indic-Transcribe Flex (C) | Sarvam Saaras v3 (commercial) | Indic-Transcribe Core (C) |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ Sources: [Open ASR](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard)
 | Hindi–English code-mix | **16.97** | 17.05 | 20.69 | 43.03 |
 | Phone calls (Gram Vaani) | 19.94 | 18.82 | 22.95 | **18.48** |
 
-**Maya Transcribe is the strictly open pick for Hindi and Hinglish final transcripts**: it is small, Apache-2.0, has an independent Hindi result, and is the only strictly open model here with a published code-mix lead over Sarvam's API. Its base architecture is also the one Pipecat reaches through an OpenAI-compatible server. It is not a live-streaming pick: no streaming accuracy or latency is published, and the card calls vLLM realtime use untested for this checkpoint. No shared board in these notes ranks Maya against TheWhisper or SraVaani 1.5, so test all three on your own calls. TheWhisper also covers other languages, and SraVaani other Indian ones.
+**Maya Transcribe is the strictly open pick for Hindi and Hinglish final transcripts**: it is small, Apache-2.0, has an independent Hindi result, and is the only strictly open model here with a published code-mix lead over Sarvam's API. Its base architecture is also the one Pipecat reaches through an OpenAI-compatible server. It is not a live-streaming pick: no streaming accuracy or latency is published, and the card calls vLLM realtime use untested for this checkpoint. Maya beats SraVaani 1.0 on shared scoring, but no shared test ranks it against TheWhisper or SraVaani 1.5, so test all three on your own calls. TheWhisper also covers other languages, and SraVaani other Indian ones.
 
 ### Pipecat's benchmark: Nemotron finalises in 221 ms at 1.95% error, and only the August snapshot includes it
 
