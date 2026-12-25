@@ -251,12 +251,12 @@ docker run --rm --gpus all --init -p 127.0.0.1:8000:8000 \
 from pipecat.services.cartesia.tts import CartesiaTTSService
 
 tts = CartesiaTTSService(
-    api_key="unused",                         # required argument; the server ignores it
+    api_key="unused",  # required argument; the server ignores it
     url="ws://GEPARD_HOST:8000/tts/websocket",
-    sample_rate=22050,                        # native rate; Pipecat resamples for the transport
+    sample_rate=22050,  # native rate; Pipecat resamples for the transport
     settings=CartesiaTTSService.Settings(
-        voice="<voice-uuid>",                 # or omit for the built-in voice
-        model="gepard-1.0",                   # ignored by the self-hosted server
+        voice="<voice-uuid>",  # or omit for the built-in voice
+        model="gepard-1.0",  # ignored by the self-hosted server
     ),
 )
 ```
