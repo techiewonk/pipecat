@@ -2,7 +2,7 @@
 
 **Strictly open weights have caught the commercial leaders when the model hears a finished utterance, and trail them badly when it must transcribe live.** Cohere Transcribe 2.0 (Apache-2.0) scores 4.97% on the Open ASR Leaderboard against 4.47% for the best commercial system, and 1.49% against 1.42% on Voice Arena's US phone calls. The open streaming models sit 3.4 to 6.5 points behind on the two independent streaming boards that list them.
 
-**This changes the strictly open stack.** `03_open_source_stack.md` uses Voxtral Mini 4B Realtime. The benchmarks favour an utterance-level model behind a voice-activity detector (VAD) instead: Cohere Transcribe 2.0 for its 14 languages, Qwen3-ASR 1.7B for most others, and Maya Transcribe for Hindi and Hinglish. Voxtral Realtime stays the strictly open pick only when the agent needs partial transcripts while the caller is speaking.
+**The strictly open stack should transcribe per turn, not stream.** The benchmarks favour an utterance-level model behind a voice-activity detector (VAD) over Voxtral Mini 4B Realtime: Cohere Transcribe 2.0 for its 14 languages, Qwen3-ASR 1.7B for most others, and Maya Transcribe for Hindi and Hinglish. Voxtral Realtime stays the strictly open pick only when the agent needs partial transcripts while the caller is speaking.
 
 **How to read the tables.**
 
@@ -57,7 +57,7 @@ stt = OpenAISTTService(
     api_key="unused",
     base_url="http://localhost:8000/v1",
     settings=OpenAISTTService.Settings(
-        model="CohereLabs/cohere-transcribe-2.0",
+        model="CohereLabs/cohere-transcribe-2.0-vllm",
         language=Language.EN,
     ),
 )
