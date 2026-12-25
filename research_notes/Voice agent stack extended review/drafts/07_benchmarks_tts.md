@@ -895,8 +895,6 @@ On the usual 400-point Elo scale, a 237-point gap means listeners would be expec
 | Gepard first audio at 64–128 streams | Vendor blog: "keep time to first audio at 50 ms". Vendor report: 157 ms at 32, 342 ms at 128 | Use the report |
 | Gepard at 128 streams | Report: p90 607 ms, p99 697 ms, RTF 0.710, 168.3×. BENCHMARKING.md: 434 ms, 611 ms, 0.623, 187.0× | Two vendor runs with the same median; show both |
 | Gepard speed for one stream | Card: "~25× real time" on an RTX 5090. Report: about 15× on the RTX PRO 6000 | The report calls the first "not a controlled benchmark"; plan on 15× |
-| Points between 1 and 128 streams | The Gepard and deployment sections say none is published | The technical report does publish one, at 32 streams |
-| Ming-3.0-tts latency | The stack section says none is published | Its card gives none, but the leaderboard now measures 148.7 ms on an H200 |
 
 ### Figures quoted in the earlier report, checked
 
